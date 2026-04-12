@@ -1,95 +1,112 @@
 {
   "audit": {
-    "methodology": "E156 Quantum Meta-Analysis (Hilbert Space State Vectors)",
-    "timestamp": "2026-04-10T04:55:43.100596"
-  },
-  "data": [
-    {
-      "review_id": "REV001",
-      "review_name": "Statins in CHD",
-      "trials_count": 3,
-      "classical_hr": 0.7102235034359394,
-      "quantum_collapsed_hr": 0.7447920677280426,
-      "von_neumann_entropy": 0.0321591642744023,
-      "observer_validity": 0.8611082540498842,
-      "trials_data": [
-        {
-          "name": "4S",
-          "hr": 0.7,
-          "se": 0.05,
-          "rob_bias_prob": 0.1
-        },
-        {
-          "name": "WOSCOPS",
-          "hr": 0.69,
-          "se": 0.06,
-          "rob_bias_prob": 0.15
-        },
-        {
-          "name": "CARE",
-          "hr": 0.76,
-          "se": 0.07,
-          "rob_bias_prob": 0.2
-        }
-      ]
+    "methodology": "TruthCert V4: Topological Evidence Collapsar (Conformal Homology)",
+    "timestamp": "2026-04-12T06:06:33.016197+00:00",
+    "signatures": {
+      "input_hash": "SHA256:1670a1648095ce04950e57292b5bc7f4d57eff924363b2422fba9f51d84ba0f0",
+      "output_hash": "SHA256:921ea7f9f64142d0c7a94422990d091d76711fc01b52bc0e7666cdaa060e97c8",
+      "composition_hash": "SHA256:440f17f43c8831b45bc1e07e1aed2d18f0e85a43533de90ae0095e315dddf629"
     },
-    {
-      "review_id": "REV002",
-      "review_name": "Ivermectin for COVID",
-      "trials_count": 3,
-      "classical_hr": 0.5653944145635609,
-      "quantum_collapsed_hr": 0.7239915899616376,
-      "von_neumann_entropy": 0.7369222100793829,
-      "observer_validity": 0.5663934426229508,
-      "trials_data": [
-        {
-          "name": "Trial_A",
-          "hr": 0.2,
-          "se": 0.15,
-          "rob_bias_prob": 0.95
-        },
-        {
-          "name": "Trial_B",
-          "hr": 0.45,
-          "se": 0.2,
-          "rob_bias_prob": 0.85
-        },
-        {
-          "name": "Trial_C",
-          "hr": 0.95,
-          "se": 0.1,
-          "rob_bias_prob": 0.1
-        }
-      ]
-    },
-    {
-      "review_id": "REV003",
-      "review_name": "Aspirin Primary Prev",
-      "trials_count": 3,
-      "classical_hr": 0.8940855254752929,
-      "quantum_collapsed_hr": 0.9028838354548813,
-      "von_neumann_entropy": 0.10268270472807357,
-      "observer_validity": 0.9125312239800165,
-      "trials_data": [
-        {
-          "name": "PHYSICIANS",
-          "hr": 0.56,
-          "se": 0.08,
-          "rob_bias_prob": 0.25
-        },
-        {
-          "name": "ASPREE",
-          "hr": 0.96,
-          "se": 0.05,
-          "rob_bias_prob": 0.05
-        },
-        {
-          "name": "ARRIVE",
-          "hr": 1.05,
-          "se": 0.06,
-          "rob_bias_prob": 0.05
-        }
-      ]
+    "hardening": {
+      "topological_analysis": "Simplicial Filtration (0-D/1-D)",
+      "conformal_homology": "Fixed Bottleneck Calibration (n=1000)",
+      "manifold_debiasing": "DML Coordinate-Precision Orthogonalization"
     }
-  ]
+  },
+  "results": {
+    "global_manifold_precision": 1.9023466230264672,
+    "conformal_gap_threshold": 0.9001471959368288,
+    "persistence_manifold": [
+      {
+        "radius": 0.1,
+        "cluster_count": 99,
+        "void_potential": 0.898352270065492,
+        "is_certified_evidence_hole": false
+      },
+      {
+        "radius": 0.2357142857142857,
+        "cluster_count": 89,
+        "void_potential": 0.878601700635494,
+        "is_certified_evidence_hole": false
+      },
+      {
+        "radius": 0.37142857142857144,
+        "cluster_count": 79,
+        "void_potential": 0.8530712127735013,
+        "is_certified_evidence_hole": false
+      },
+      {
+        "radius": 0.5071428571428571,
+        "cluster_count": 59,
+        "void_potential": 0.7834819385069712,
+        "is_certified_evidence_hole": false
+      },
+      {
+        "radius": 0.6428571428571428,
+        "cluster_count": 32,
+        "void_potential": 0.6618519474974649,
+        "is_certified_evidence_hole": false
+      },
+      {
+        "radius": 0.7785714285714285,
+        "cluster_count": 15,
+        "void_potential": 0.5100458511459003,
+        "is_certified_evidence_hole": false
+      },
+      {
+        "radius": 0.9142857142857143,
+        "cluster_count": 10,
+        "void_potential": 0.3260201567311386,
+        "is_certified_evidence_hole": false
+      },
+      {
+        "radius": 1.05,
+        "cluster_count": 6,
+        "void_potential": 0.1783094010384736,
+        "is_certified_evidence_hole": false
+      },
+      {
+        "radius": 1.1857142857142857,
+        "cluster_count": 4,
+        "void_potential": 0.08588512014837679,
+        "is_certified_evidence_hole": false
+      },
+      {
+        "radius": 1.3214285714285714,
+        "cluster_count": 4,
+        "void_potential": 0.03756015558581993,
+        "is_certified_evidence_hole": false
+      },
+      {
+        "radius": 1.457142857142857,
+        "cluster_count": 3,
+        "void_potential": 0.01437783203991394,
+        "is_certified_evidence_hole": false
+      },
+      {
+        "radius": 1.5928571428571427,
+        "cluster_count": 2,
+        "void_potential": 0.005208515097241295,
+        "is_certified_evidence_hole": false
+      },
+      {
+        "radius": 1.7285714285714286,
+        "cluster_count": 1,
+        "void_potential": 0.0017437364762568075,
+        "is_certified_evidence_hole": false
+      },
+      {
+        "radius": 1.8642857142857143,
+        "cluster_count": 1,
+        "void_potential": 0.0005447817798467369,
+        "is_certified_evidence_hole": false
+      },
+      {
+        "radius": 2.0,
+        "cluster_count": 1,
+        "void_potential": 0.00019029254294067321,
+        "is_certified_evidence_hole": false
+      }
+    ]
+  }
 }

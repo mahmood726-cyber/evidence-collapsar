@@ -3,20 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+        name="description"
+        content="Evidence Collapsar is a simulated browser dashboard that shrinks classical hazard-ratio estimates using bias-aware quantum-style evidence states."
+    >
+    <link
+        rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306131d'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2332c6b5' stroke-width='4'/%3E%3Cpath d='M22 34c6-10 14-10 20 0' fill='none' stroke='%2387efe0' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"
+    >
     <title>The Evidence Collapsar</title>
     <link rel="stylesheet" href="styles.css" />
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to results</a>
     <div class="app-container">
         <aside class="sidebar">
             <header>
+                <p class="eyebrow">E156 simulation</p>
                 <h1>Evidence Collapsar</h1>
-                <p class="subtitle">Quantum Meta-Analysis Engine</p>
+                <p class="subtitle">Bias-aware hazard-ratio collapse for simulated review bundles</p>
             </header>
 
             <div class="controls">
                 <button id="btnCompute" class="btn-primary">Collapse Evidence Wave</button>
+                <p class="helper-copy">Loads the simulated bundle and recomputes collapse metrics from the current JSON export.</p>
             </div>
 
             <div class="metrics">
@@ -28,22 +38,51 @@
                     <span class="label">Avg Validity Trace</span>
                     <span id="avgValidity" class="value">--</span>
                 </div>
+                <div class="metric-card">
+                    <span class="label">Avg Collapse Factor</span>
+                    <span id="avgCollapse" class="value">--</span>
+                </div>
+            </div>
+
+            <div id="statusBanner" class="status-banner" role="status" aria-live="polite">
+                Waiting for simulated review data.
             </div>
 
             <footer class="sidebar-footer">
-                <p>TruthCert: Quantum State Validation</p>
+                <p>Simulated reviews only. Not for clinical use.</p>
+                <p id="auditStamp">Audit stamp unavailable.</p>
             </footer>
         </aside>
 
-        <main class="main-content">
-            <div class="chart-container">
-                <canvas id="collapseChart"></canvas>
-            </div>
-            <div id="reviewDetails" class="review-details">
-                <!-- Details populated by JS -->
-            </div>
+        <main id="main" class="main-content">
+            <section class="panel chart-container">
+                <div class="section-heading">
+                    <div>
+                        <h2>Collapse Profile</h2>
+                        <p>Classical vs collapsed hazard ratios across the simulated evidence bundle.</p>
+                    </div>
+                </div>
+                <div
+                    id="collapseChart"
+                    class="bar-chart"
+                    aria-label="Bar chart comparing classical and collapsed hazard ratios by review"
+                    role="img"
+                ></div>
+            </section>
+            <section class="panel">
+                <div class="section-heading">
+                    <div>
+                        <h2>Review Bundles</h2>
+                        <p id="reviewCount">No review bundles loaded yet.</p>
+                    </div>
+                </div>
+                <div id="reviewDetails" class="review-details" aria-live="polite">
+                    <div class="empty-state">Run the collapse to load simulated review summaries.</div>
+                </div>
+            </section>
         </main>
     </div>
+    <script src="data/collapsar_results.js"></script>
     <script src="app.js"></script>
 </body>
 </html>

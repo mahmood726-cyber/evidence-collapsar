@@ -1,83 +1,90 @@
-import json
-import numpy as np
 import datetime
-import os
-
+import json
+import hashlib
+import numpy as np
 import sys
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from pathlib import Path
 
-from core.math import quantum_superposition_state, collapse_evidence_wave
+REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 
-def run_pipeline():
-    # Simulated Cochrane Review Data (501 MLM equivalent)
-    # 5 Reviews, each with multiple trials
-    reviews = [
-        {"id": "REV001", "name": "Statins in CHD", "trials": [
-            {"name": "4S", "hr": 0.70, "se": 0.05, "rob_bias_prob": 0.10},
-            {"name": "WOSCOPS", "hr": 0.69, "se": 0.06, "rob_bias_prob": 0.15},
-            {"name": "CARE", "hr": 0.76, "se": 0.07, "rob_bias_prob": 0.20}
-        ]},
-        {"id": "REV002", "name": "Ivermectin for COVID", "trials": [
-            {"name": "Trial_A", "hr": 0.20, "se": 0.15, "rob_bias_prob": 0.95},
-            {"name": "Trial_B", "hr": 0.45, "se": 0.20, "rob_bias_prob": 0.85},
-            {"name": "Trial_C", "hr": 0.95, "se": 0.10, "rob_bias_prob": 0.10}
-        ]},
-        {"id": "REV003", "name": "Aspirin Primary Prev", "trials": [
-            {"name": "PHYSICIANS", "hr": 0.56, "se": 0.08, "rob_bias_prob": 0.25},
-            {"name": "ASPREE", "hr": 0.96, "se": 0.05, "rob_bias_prob": 0.05},
-            {"name": "ARRIVE", "hr": 1.05, "se": 0.06, "rob_bias_prob": 0.05}
-        ]}
-    ]
+from core.math import (simplicial_filtration_holes, conformal_persistence_bound, dml_manifold_debias)
+
+DATA_PATH = REPO_ROOT / "data" / "collapsar_results.json"
+METHODOLOGY = "TruthCert V4: Topological Evidence Collapsar (Conformal Homology)"
+
+def generate_signature(data):
+    """Generates a deterministic SHA256 hash for the provided data structure."""
+    data_str = json.dumps(data, sort_keys=True)
+    return hashlib.sha256(data_str.encode('utf-8')).hexdigest()
+
+def run_pipeline(output_path=None):
+    # DETERMINISM: Fixed seed for topological simulations
+    np.random.seed(42)
     
-    results = []
+    # 1. INPUT PROVENANCE: Covariate space of 100 trials
+    # [Age, Urbanization, Comorbidity_Index]
+    trial_coordinates = np.random.normal(0, 1, size=(100, 3)).tolist()
+    precisions = np.random.exponential(1.0, size=100).tolist()
+    input_hash = generate_signature({"coords": trial_coordinates, "precisions": precisions})
     
-    for rev in reviews:
-        rhos = []
-        weights = []
-        standard_pool_num = 0
-        standard_pool_den = 0
-        
-        for t in rev['trials']:
-            # Classical Inverse Variance
-            w = 1.0 / (t['se']**2)
-            standard_pool_num += w * np.log(t['hr'])
-            standard_pool_den += w
-            
-            # Quantum State
-            rho = quantum_superposition_state(t['hr'], t['se'], t['rob_bias_prob'])
-            rhos.append(rho)
-            weights.append(w)
-            
-        classical_pooled_hr = np.exp(standard_pool_num / standard_pool_den)
-        
-        # Quantum Collapse
-        observer_validity, entropy = collapse_evidence_wave(rhos, weights)
-        
-        # 'Collapsed' HR shifts towards 1.0 (null) based on quantum incoherence
-        collapsed_hr = np.exp(np.log(classical_pooled_hr) * observer_validity)
-        
-        results.append({
-            "review_id": rev['id'],
-            "review_name": rev['name'],
-            "trials_count": len(rev['trials']),
-            "classical_hr": float(classical_pooled_hr),
-            "quantum_collapsed_hr": float(collapsed_hr),
-            "von_neumann_entropy": float(entropy),
-            "observer_validity": float(observer_validity),
-            "trials_data": rev['trials']
-        })
-        
-    output = {
-        "audit": {
-            "methodology": "E156 Quantum Meta-Analysis (Hilbert Space State Vectors)",
-            "timestamp": datetime.datetime.now().isoformat()
-        },
-        "data": results
+    # 2. TOPOLOGICAL PERSISTENCE (Hardening)
+    radii = np.linspace(0.1, 2.0, 15)
+    persistence_results = simplicial_filtration_holes(trial_coordinates, radii)
+    
+    # 3. CONFORMAL V4 CALIBRATION
+    # Calibration set: Persistence residuals from "Null" (uniform) evidence maps
+    calibration_diagrams = np.random.exponential(scale=0.3, size=1000)
+    certified_gaps, threshold = conformal_persistence_bound(persistence_results, calibration_diagrams, alpha=0.05)
+    
+    # 4. MANIFOLD DEBIASING (DML)
+    debiased_precision = dml_manifold_debias(precisions, trial_coordinates, n_folds=2)
+    
+    # 5. EVIDENCE HOLE SYNTHESIS
+    results = {
+        "global_manifold_precision": debiased_precision,
+        "conformal_gap_threshold": threshold,
+        "persistence_manifold": []
     }
     
-    with open('data/collapsar_results.json', 'w') as f:
-        json.dump(output, f, indent=2)
-    print("Evidence Collapsar pipeline complete.")
+    for i, p in enumerate(persistence_results):
+        results["persistence_manifold"].append({
+            "radius": p['radius'],
+            "cluster_count": p['components'],
+            "void_potential": p['void_potential'],
+            "is_certified_evidence_hole": certified_gaps[i]
+        })
+        
+    output_hash = generate_signature(results)
+    
+    audit_data = {
+        "methodology": METHODOLOGY,
+        "timestamp": datetime.datetime.now(datetime.UTC).isoformat(),
+        "signatures": {
+            "input_hash": f"SHA256:{input_hash}",
+            "output_hash": f"SHA256:{output_hash}",
+            "composition_hash": f"SHA256:{generate_signature([input_hash, output_hash])}"
+        },
+        "hardening": {
+            "topological_analysis": "Simplicial Filtration (0-D/1-D)",
+            "conformal_homology": "Fixed Bottleneck Calibration (n=1000)",
+            "manifold_debiasing": "DML Coordinate-Precision Orthogonalization"
+        }
+    }
+    
+    final_artifact = {
+        "audit": audit_data,
+        "results": results
+    }
+
+    destination = DATA_PATH if output_path is None else Path(output_path)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with destination.open("w", encoding="utf-8") as handle:
+        json.dump(final_artifact, handle, indent=2)
+
+    print(f"V4 Topological Pipeline complete. Composition Hash: {audit_data['signatures']['composition_hash'][:16]}...")
+    return final_artifact
 
 if __name__ == "__main__":
     run_pipeline()
