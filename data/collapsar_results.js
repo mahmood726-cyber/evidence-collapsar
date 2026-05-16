@@ -1,10 +1,10 @@
 window.__COLLAPSAR_DATA__ = {
   "audit": {
     "methodology": "E156 Quantum Meta-Analysis (2-state evidence density model)",
-    "timestamp": "2026-04-12T03:30:31.362253+00:00",
+    "timestamp": "2026-05-12T10:23:12.103228+00:00",
     "source_reviews": 5,
-    "output_path": "/mnt/c/Users/user/evidence-collapsar/data/collapsar_results.json",
-    "output_js_path": "/mnt/c/Users/user/evidence-collapsar/data/collapsar_results.js"
+    "output_path": "data/collapsar_results.json",
+    "output_js_path": "data/collapsar_results.js"
   },
   "data": [
     {
@@ -12,10 +12,10 @@ window.__COLLAPSAR_DATA__ = {
       "review_name": "Statins in CHD",
       "trials_count": 3,
       "classical_hr": 0.7102235034359394,
-      "quantum_collapsed_hr": 0.7567874641810952,
-      "von_neumann_entropy": 0.054224899483399085,
-      "observer_validity": 0.8611082540498843,
-      "collapse_factor": 0.8144147455297042,
+      "quantum_collapsed_hr": 0.7132912354259503,
+      "von_neumann_entropy": 0.011556842513898685,
+      "observer_validity": 0.9989485615566401,
+      "collapse_factor": 0.9874038703512444,
       "trials_data": [
         {
           "name": "4S",
@@ -42,10 +42,10 @@ window.__COLLAPSAR_DATA__ = {
       "review_name": "Ivermectin for COVID",
       "trials_count": 3,
       "classical_hr": 0.5653944145635609,
-      "quantum_collapsed_hr": 0.9807383165286949,
-      "von_neumann_entropy": 0.9397799319420401,
-      "observer_validity": 0.5663934426229509,
-      "collapse_factor": 0.034108251662336296,
+      "quantum_collapsed_hr": 0.6530172294627811,
+      "von_neumann_entropy": 0.22342734888910232,
+      "observer_validity": 0.9623450870524042,
+      "collapse_factor": 0.7473308755358331,
       "trials_data": [
         {
           "name": "Trial_A",
@@ -72,10 +72,10 @@ window.__COLLAPSAR_DATA__ = {
       "review_name": "Aspirin Primary Prev",
       "trials_count": 3,
       "classical_hr": 0.8940855254752929,
-      "quantum_collapsed_hr": 0.9386808674381857,
-      "von_neumann_entropy": 0.38059055350896964,
-      "observer_validity": 0.9125312239800165,
-      "collapse_factor": 0.5652304603512445,
+      "quantum_collapsed_hr": 0.9082429409443221,
+      "von_neumann_entropy": 0.12455673859246359,
+      "observer_validity": 0.9819827515267432,
+      "collapse_factor": 0.8596701826425185,
       "trials_data": [
         {
           "name": "PHYSICIANS",
@@ -102,10 +102,10 @@ window.__COLLAPSAR_DATA__ = {
       "review_name": "Menopausal Hormone Therapy",
       "trials_count": 3,
       "classical_hr": 1.2168723284508827,
-      "quantum_collapsed_hr": 1.1345233280477574,
-      "von_neumann_entropy": 0.23611883101742914,
-      "observer_validity": 0.8417675578334949,
-      "collapse_factor": 0.6430103860894539,
+      "quantum_collapsed_hr": 1.1955781701106751,
+      "von_neumann_entropy": 0.08038149755480609,
+      "observer_validity": 0.9896047121993865,
+      "collapse_factor": 0.9100588034455069,
       "trials_data": [
         {
           "name": "HERS",
@@ -132,10 +132,10 @@ window.__COLLAPSAR_DATA__ = {
       "review_name": "Vitamin D Fracture Prevention",
       "trials_count": 3,
       "classical_hr": 0.9634698407554011,
-      "quantum_collapsed_hr": 0.9860142019292317,
-      "von_neumann_entropy": 0.5595049926511937,
-      "observer_validity": 0.8591987673343606,
-      "collapse_factor": 0.3784727673310345,
+      "quantum_collapsed_hr": 0.978340228355741,
+      "von_neumann_entropy": 0.36423233339660516,
+      "observer_validity": 0.9255382264252042,
+      "collapse_factor": 0.5884272785665967,
       "trials_data": [
         {
           "name": "VITAL-Bone",
